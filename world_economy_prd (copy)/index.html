@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Economy PRD Dashboard</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="World Economy Dashboard">
+        <span class="brand-mark">WE</span>
+        <span>
+          <strong>World Economy</strong>
+          <small>GDP, news, comparison PRD</small>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#chart">Chart</a>
+        <a href="#news">News</a>
+        <a href="#countries">Countries</a>
+        <a href="#prd">PRD</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow">World Bank WDI snapshot</p>
+          <h1>Comparable world economy dashboard</h1>
+          <p>
+            Explore every reported economy by nominal GDP, compare countries side by side, and scan the current macro
+            narrative in one product-ready interface.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#countries">View all countries</a>
+            <a class="button" href="#prd">Open PRD</a>
+          </div>
+        </div>
+        <div class="hero-visual" id="heroGlobe" aria-label="3D Interactive Globe"></div>
+      </section>
+
+      <section class="stats" aria-label="Key statistics">
+        <article>
+          <span>Total reported GDP</span>
+          <strong id="totalGdp">$0</strong>
+        </article>
+        <article>
+          <span>Economies with GDP data</span>
+          <strong id="countryCount">0</strong>
+        </article>
+        <article>
+          <span>Top 10 share</span>
+          <strong id="topShare">0%</strong>
+        </article>
+        <article>
+          <span>World Bank updated</span>
+          <strong id="lastUpdated">-</strong>
+        </article>
+      </section>
+
+      <section class="panel" id="chart">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">3D Chart</p>
+            <h2>GDP size comparison</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Chart mode">
+            <button class="active" data-chart-mode="top">Top economies</button>
+            <button data-chart-mode="region">Regions</button>
+            <button data-chart-mode="map">World Map</button>
+          </div>
+        </div>
+        <div id="sizeChart" style="width: 100%; height: 500px; border-radius: 8px; overflow: hidden; background: #000;"></div>
+      </section>
+
+      <section class="compare" aria-label="Country comparison">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Compare</p>
+            <h2>Country-to-country GDP comparison</h2>
+          </div>
+        </div>
+        <div class="compare-grid">
+          <label>
+            First economy
+            <select id="countryA"></select>
+          </label>
+          <label>
+            Second economy
+            <select id="countryB"></select>
+          </label>
+          <div class="compare-result" id="compareResult"></div>
+        </div>
+      </section>
+
+      <section class="news" id="news">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">World News</p>
+            <h2>Macro signals to watch</h2>
+          </div>
+          <span class="asof">As of May 4, 2026</span>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
+      </section>
+
+      <section class="panel" id="countries">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">All countries</p>
+            <h2>GDP table</h2>
+          </div>
+          <label class="search">
+            Search
+            <input id="searchInput" type="search" placeholder="Country, ISO, region..." />
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Economy</th>
+                <th>ISO</th>
+                <th>Region</th>
+                <th>Income</th>
+                <th>GDP</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody id="countryTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prd" id="prd">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PRD</p>
+            <h2>Product requirements</h2>
+          </div>
+        </div>
+        <div class="prd-grid">
+          <article>
+            <h3>Goal</h3>
+            <p>Provide a fast, comparable view of world GDP, economic news context, and country rankings for students, analysts, and builders.</p>
+          </article>
+          <article>
+            <h3>Users</h3>
+            <p>Researchers, business students, journalists, founders, and policy teams comparing countries and regions.</p>
+          </article>
+          <article>
+            <h3>Core Features</h3>
+            <ul>
+              <li>All-country GDP table with search.</li>
+              <li>Top economy and region charts.</li>
+              <li>Two-country comparison tool.</li>
+              <li>Sourced macro news cards.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Data Rules</h3>
+            <p>GDP is nominal current US dollars from World Bank WDI. Missing values and aggregates are excluded from the country table.</p>
+          </article>
+          <article>
+            <h3>Success Metrics</h3>
+            <p>Users find a country under 5 seconds, compare two economies under 10 seconds, and can identify top GDP concentration at a glance.</p>
+          </article>
+          <article>
+            <h3>Next Version</h3>
+            <p>Add live news API integration, GDP per capita, PPP, inflation, population, export mix, and downloadable CSV.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Sources: World Bank World Development Indicators GDP current US$ API, IMF World Economic Outlook April 2026,
+          and Reuters/Investing macro coverage. GDP values are latest 2024 WDI entries downloaded May 4, 2026.
+        </p>
+      </footer>
+    </main>
+
+    <script src="data.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
